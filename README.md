@@ -110,6 +110,11 @@ Companion uses its own same-origin API facade, never sends browser cookies or
 long-lived credentials to Keiko, and avoids cross-origin credentialed `fetch`
 and permissive CORS. That ADR is still marked as pending approval.
 
+## Programmatic capability parity
+
+- For each meaningful user-visible data read or domain action, provide a documented, typed, tested programmatic equivalent where appropriate. Share domain logic, validation, and authorization across callers. Do not weaken authorization, expose privileged operations outside existing authorization/trust boundaries, or add endpoints for presentation-only behavior. New features should demonstrate parity or document a concise rationale.
+- This is design-only; future data actions should use the MatMetrics identity boundary and Keiko Dojo session contract, with no direct Keiko database or GitHub access.
+
 ## Open decisions
 
 ### 1. How does the PWA reach Keiko Dojo?
